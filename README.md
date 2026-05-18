@@ -1,36 +1,116 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nexus HR — Sistema de Gestão de Recursos Humanos
 
-## Getting Started
+Um sistema completo de RH desenvolvido com **Next.js 16**, **Prisma ORM** e **SQLite**, com design premium em dark mode.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)
+![Prisma](https://img.shields.io/badge/Prisma-5-2D3748?style=flat-square&logo=prisma)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript)
 
+---
+
+## ✨ Funcionalidades
+
+| Módulo | Descrição |
+|--------|-----------|
+| 🔐 **Autenticação** | Login com sessão via cookie HTTP-only, proteção de rotas por middleware |
+| 📊 **Dashboard** | Métricas em tempo real com dados do banco (funcionários, candidatos, folhas) |
+| 👥 **Funcionários** | Cadastro, visualização, edição e exclusão de colaboradores |
+| 📋 **Recrutamento** | Board kanban de candidatos (Em Análise → Aprovado / Reprovado) |
+| 💰 **Folha de Pagamento** | Geração automática de holerites com cálculo de descontos |
+| 📁 **Documentos** | Upload, busca e organização de documentos por categoria |
+
+---
+
+## 🚀 Como rodar localmente
+
+### Pré-requisitos
+- Node.js 18+
+- npm ou yarn
+
+### 1. Clone o repositório
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/SEU_USUARIO/nexus-hr.git
+cd nexus-hr
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 2. Instale as dependências
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 3. Configure as variáveis de ambiente
+```bash
+cp .env.example .env
+```
+> Edite o `.env` com suas credenciais de admin desejadas antes de continuar.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 4. Configure o banco de dados
+```bash
+npx prisma generate
+npx prisma migrate dev --name init
+```
 
-## Learn More
+### 5. Crie o usuário administrador
+```bash
+npx tsx prisma/seed.ts
+```
 
-To learn more about Next.js, take a look at the following resources:
+### 6. Inicie o servidor de desenvolvimento
+```bash
+npm run dev
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Acesse: [http://localhost:3000](http://localhost:3000)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🔑 Credenciais padrão
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+As credenciais padrão (definidas no `.env.example`) são:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Campo | Valor padrão |
+|-------|-------------|
+| E-mail | `admin@nexushr.com` |
+| Senha | `admin123` |
+
+> **Importante:** Altere as credenciais no `.env` antes de rodar o seed em produção.
+
+---
+
+## 🗂️ Estrutura do projeto
+
+```
+src/
+├── app/
+│   ├── actions/          # Server Actions (auth, employee, payroll, recruitment)
+│   ├── dashboard/        # Páginas do painel
+│   │   ├── employees/    # Listagem, cadastro e perfil de funcionários
+│   │   ├── recruitment/  # Kanban de candidatos
+│   │   ├── payroll/      # Folha de pagamento
+│   │   └── documents/    # Gerenciamento de documentos
+│   ├── globals.css       # Design system global
+│   └── page.tsx          # Tela de login
+├── lib/
+│   └── prisma.ts         # Instância do Prisma Client
+└── middleware.ts         # Proteção de rotas autenticadas
+
+prisma/
+├── schema.prisma         # Modelos: User, Employee, Payroll, Candidate
+└── seed.ts               # Script para criar o admin inicial
+```
+
+---
+
+## 🛠️ Tech Stack
+
+- **Framework:** Next.js 16 (App Router + Server Actions)
+- **ORM:** Prisma 5 com SQLite
+- **Estilização:** CSS Modules + CSS Variables (sem Tailwind)
+- **Tipagem:** TypeScript 5
+- **Autenticação:** Cookies HTTP-only (sessão simples)
+
+---
+
+## 📄 Licença
+
+MIT — sinta-se livre para usar e adaptar.
